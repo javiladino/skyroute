@@ -1,7 +1,7 @@
 # gold-dbt — Contexto
 
 **Tracker:** ninguno
-**Status:** In progress · **Owner:** javiladino
+**Status:** Cancelled (proyecto parado el 2026-11-30; fases 0a–3 en PASS, backfill de Silver de dev incompleto, AWS desmontado) · **Owner:** javiladino
 
 ## Orientación
 
