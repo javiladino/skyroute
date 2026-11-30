@@ -80,6 +80,8 @@ locals {
     "iam:DeleteRole",
     "iam:GetRole",
     "iam:UpdateRole",
+    "iam:UpdateRoleDescription",
+    "iam:UpdateAssumeRolePolicy",
     "iam:TagRole",
     "iam:UntagRole",
     "iam:ListRoleTags",
