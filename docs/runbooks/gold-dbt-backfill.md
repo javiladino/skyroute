@@ -125,6 +125,22 @@ Ejemplo: `docker compose -f docker/spark/compose.yml run --rm spark python -m jo
 
 Esperado: ningún `schema_mismatch` ni `events_conflicting_published` en los logs (O5).
 
+#### 5.5.1 Tramo pendiente hasta 2026-11-23
+
+`fx_daily` y `ad_spend_daily` ya están completos. Un comando por job, en este orden y desde su fecha pendiente:
+
+1. `docker compose -f docker/spark/compose.yml run --rm spark python -m jobs.silver.bookings_scd2 --from 2026-06-15 --to 2026-11-23 --warehouse s3://skyroute-dev-data-437266392155/silver --catalog-impl glue --env dev`
+2. `docker compose -f docker/spark/compose.yml run --rm spark python -m jobs.silver.bookings_current --from 2026-05-30 --to 2026-11-23 --warehouse s3://skyroute-dev-data-437266392155/silver --catalog-impl glue --env dev`
+3. `docker compose -f docker/spark/compose.yml run --rm spark python -m jobs.silver.bookings_eur --from 2026-05-30 --to 2026-11-23 --warehouse s3://skyroute-dev-data-437266392155/silver --catalog-impl glue --env dev`
+4. `docker compose -f docker/spark/compose.yml run --rm spark python -m jobs.silver.events --from 2026-08-15 --to 2026-11-23 --warehouse s3://skyroute-dev-data-437266392155/silver --catalog-impl glue --env dev`
+5. `docker compose -f docker/spark/compose.yml run --rm spark python -m jobs.silver.sessions --from 2026-05-23 --to 2026-11-23 --warehouse s3://skyroute-dev-data-437266392155/silver --catalog-impl glue --env dev`
+
+Dependencias: `bookings_scd2` termina antes de lanzar `bookings_current` y `bookings_eur`; `events` termina antes de lanzar `sessions`.
+
+Credenciales: el rol `skyroute-dev-local-data` dura como máximo 1 h (`max_session_duration = 3600`) y su trust policy exige MFA con `aws:MultiFactorAuthAge` < 3600 (`infra/terraform/modules/lakehouse/iam.tf`). Ningún cliente puede renovarlo sin un código MFA nuevo, así que un tramo de más de 1 h muere con `ExpiredToken`: renueva (paso 2.2) y relanza el job con el `--from X` que imprime el log.
+
+Memoria: si la JVM muere con SIGSEGV, sube la memoria de Docker Desktop a 6–8 GB y relanza desde el `--from` pendiente.
+
 ### 5.6 Validaciones (4 y 4b)
 
 1. O3, por tabla sin partición: `aws s3 ls s3://<B>/silver/<tabla>/data/ --recursive --summarize --region eu-west-3 --profile skyroute-dev-login` → `Total Size` < 100 MB.

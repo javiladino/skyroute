@@ -289,3 +289,10 @@ Newest first. One `##` heading per day with activity. Write outcomes, not implem
 ## 2026-11-24 — gold-dbt: fase 3 en PASS
 
 - PR #52 (`rebuild_tables`, runbook del backfill, `boto3==1.34.131`, `--from/--to` en `ota.ad_spend` y `ota.export_bookings`; enmienda de alcance del owner) y PR #53 (`glue:DeleteTable` de `local-data` solo en bronze y silver) fusionadas y aplicadas. Evidencia de las fases 2 y 3 en `gold-dbt/working/test.md`. Deuda: Create/UpdateTable de `local-data` sobre gold. Siguiente: fase 4 (backfill de dev, owner).
+
+## 2026-11-30 — proyecto parado y AWS desmontado
+
+- gold-dbt fase 4: el backfill de Silver de dev en Spark local no pudo terminar; cada tramo moría a la hora por el límite de sesión de `local-data`. PR #55 (sesión de 12 h en dev) y PR #56 (`iam:UpdateAssumeRolePolicy` para `ci-apply`) fusionadas y aplicadas, pero AWS limita a 1 h los roles asumidos desde `aws login` (role chaining; `findings.md`).
+- El owner para el proyecto. Desmontaje completo según `docs/runbooks/aws-teardown.md` (adversarial-reviewer GO-WITH-FIXES, corregido): buckets vaciados; destroy de prod (38), dev (40, con los dos workgroups de Athena borrados por CLI con `--recursive-delete-option`) y bootstrap (19, state migrado a local); log groups de Glue, GitHub y usuario `skyroute-dev` borrados como root. Se conservan el bloqueo de acceso público de S3 de la cuenta y la cuota de Lambda (1000). Verificación en CloudShell sin restos.
+- Docker local de Skyroute borrado (contenedor y volumen de Postgres, imagen de Spark, caché de Ivy y build cache).
+- `bronze-silver` y `gold-dbt` pasan a Cancelled; sin topics activos.

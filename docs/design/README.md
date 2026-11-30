@@ -2,7 +2,7 @@
 
 **Owner:** javiladino
 **Tracker:** ninguno
-**Status:** Fase 1 hecha (2026-11-13): bootstrap de Terraform, state remoto en S3, roles OIDC de CI y plan/apply en GitHub Actions; Fase 2 hecha (2026-11-19): generador OTA en Lambda con EventBridge Scheduler cada 15 min en prod, 183 días en `landing/` y Reservas en Postgres local. Fase 3 en Research (topic `bronze-silver`).
+**Status:** Fase 1 hecha (2026-11-13): bootstrap de Terraform, state remoto en S3, roles OIDC de CI y plan/apply en GitHub Actions; Fase 2 hecha (2026-11-19): generador OTA en Lambda con EventBridge Scheduler cada 15 min en prod, 183 días en `landing/` y Reservas en Postgres local. **Proyecto parado el 2026-11-30:** Fases 3 y 4 quedaron a medias (Cancelled) y toda la infraestructura de AWS está destruida (`docs/runbooks/aws-teardown.md`); el repo queda como registro.
 
 ## Resumen
 
@@ -14,8 +14,8 @@ Proyecto de portfolio para un puesto de Data Engineer Senior: una plataforma de 
 |------|---------------------------|--------|
 | **1** — Fundaciones | Cuenta AWS con MFA y usuario no root, presupuesto, repo, bootstrap de Terraform (state, rol OIDC), CI básica. Hecho cuando un PR muestra un plan de Terraform y el merge lo aplica. | Done 2026-11-13 ([`foundations`](foundations/context.md); PR #1) |
 | **2** — Generador y landing | Simulador OTA coherente, Lambda + EventBridge, Postgres local, archivos en `landing/`. Hecho cuando hay 6 meses de histórico y llegan micro-lotes nuevos. | Done 2026-11-19 ([`generator-landing`](generator-landing/context.md); PRs #7-#20) |
-| **3** — Bronze y Silver con Spark + Iceberg | Jobs PySpark con tests, MERGE, sesionización, SCD2, conversión de divisas. Hecho cuando relanzar un día da exactamente el mismo resultado. | In progress ([`bronze-silver`](bronze-silver/context.md); Research) |
-| **4** — Gold con dbt | Staging, modelo dimensional, atribución en tres modelos, ROAS, funnel, RFM, tests, contratos, exposures, docs. Hecho cuando el glosario de KPIs coincide con el SQL. | In progress (`gold-dbt`, Research) |
+| **3** — Bronze y Silver con Spark + Iceberg | Jobs PySpark con tests, MERGE, sesionización, SCD2, conversión de divisas. Hecho cuando relanzar un día da exactamente el mismo resultado. | Cancelled 2026-11-30 ([`bronze-silver`](bronze-silver/context.md); Implement, fases 1 a 8 hechas) |
+| **4** — Gold con dbt | Staging, modelo dimensional, atribución en tres modelos, ROAS, funnel, RFM, tests, contratos, exposures, docs. Hecho cuando el glosario de KPIs coincide con el SQL. | Cancelled 2026-11-30 ([`gold-dbt`](gold-dbt/context.md); Implement, fases 0a–3 en PASS, backfill incompleto) |
 | **5** — Orquestación end to end | DAG diario, Cosmos para dbt, sensores, reintentos, backfill de 90 días, DAG semanal de mantenimiento Iceberg. Hecho cuando un backfill completo termina sin intervención. | Planned - no topic |
 | **6** — Calidad y observabilidad | WAP con ramas Iceberg, Elementary, tabla `ops.dq_results`, alertas SNS, métricas de coste. Hecho cuando un dato malo nunca llega a `main`. | Planned - no topic |
 | **7** — Gobierno | Contratos ODCS en CI, Marquez con lineage de punta a punta, OpenMetadata, Lake Formation con columnas PII ocultas. Hecho cuando el impacto de un fallo se enseña en 2 clics. | Planned - no topic |
@@ -30,8 +30,8 @@ Proyecto de portfolio para un puesto de Data Engineer Senior: una plataforma de 
 | [`reppit-orchestration`](reppit-orchestration/context.md) | Etapas RePPIT con session-orchestration: roles, agentes y permisos | Done |
 | [`foundations`](foundations/context.md) | Fase 1 — Fundaciones: cuenta, presupuesto, bootstrap de Terraform, OIDC y CI | Done |
 | [`generator-landing`](generator-landing/context.md) | Fase 2 — Generador y landing: simulador OTA, Lambda + EventBridge, Postgres local, `landing/` | Done |
-| [`bronze-silver`](bronze-silver/context.md) | Fase 3 — Bronze y Silver con Spark + Iceberg | In progress |
-| [`gold-dbt`](gold-dbt/context.md) | Fase 4 — Gold con dbt sobre Athena | In progress |
+| [`bronze-silver`](bronze-silver/context.md) | Fase 3 — Bronze y Silver con Spark + Iceberg | Cancelled |
+| [`gold-dbt`](gold-dbt/context.md) | Fase 4 — Gold con dbt sobre Athena | Cancelled |
 
 ## Documentos
 
